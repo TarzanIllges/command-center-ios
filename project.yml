@@ -16,8 +16,8 @@ targets:
         CFBundleDisplayName: Command Center
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UILaunchScreen: {}
-        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UILaunchScreen: {UIColorName: LaunchBackground}
+        UIStatusBarStyle: UIStatusBarStyleDarkContent
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSCameraUsageDescription: Lets you show Ellie a photo or scan from the Command Center.
         NSMicrophoneUsageDescription: Lets you talk to Ellie by voice.

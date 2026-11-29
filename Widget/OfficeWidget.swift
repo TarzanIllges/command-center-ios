@@ -58,16 +58,16 @@ struct OfficeProvider: TimelineProvider {
 struct OfficeWidgetView: View {
     let entry: OfficeEntry
     @Environment(\.widgetFamily) private var family
-    private let navy = Color(red: 0.043, green: 0.063, blue: 0.125)
+    private let wine = Color(red: 0.165, green: 0.051, blue: 0.094)   // #2a0d18, the Command Center's dark rose: white text stays readable over the office picture
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             if let image = entry.image {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
-                navy
+                wine
             }
-            LinearGradient(colors: [.clear, navy.opacity(0.85)], startPoint: .center, endPoint: .bottom)
+            LinearGradient(colors: [.clear, wine.opacity(0.85)], startPoint: .center, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 2) {
                 if let p = entry.problem {
                     Text(p).font(.caption2).foregroundStyle(.white)
@@ -105,7 +105,7 @@ struct OfficeWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "OfficeWidget", provider: OfficeProvider()) { entry in
             if #available(iOS 17.0, *) {
-                OfficeWidgetView(entry: entry).containerBackground(for: .widget) { Color(red: 0.043, green: 0.063, blue: 0.125) }
+                OfficeWidgetView(entry: entry).containerBackground(for: .widget) { Color(red: 0.165, green: 0.051, blue: 0.094) }
             } else {
                 OfficeWidgetView(entry: entry)
             }

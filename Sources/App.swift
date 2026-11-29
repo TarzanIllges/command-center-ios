@@ -12,6 +12,8 @@ struct CommandCenterApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .preferredColorScheme(.light)   // the Command Center is light rose glass: dark status-bar text, light controls
+                .tint(Color.rose)
                 .onOpenURL { url in
                     // commandcenter://office (from the home-screen widget): show the Bot Office
                     if url.host == "office" {
@@ -33,6 +35,12 @@ extension Notification.Name {
     static let openServerPath = Notification.Name("openServerPath")
 }
 
+/// The Command Center's rose-glass colours (same as the server's glass.css).
+extension Color {
+    static let roseBackground = Color(red: 0.953, green: 0.886, blue: 0.898)   // #f3e2e5
+    static let rose = Color(red: 0.839, green: 0.325, blue: 0.486)             // #d6537c
+}
+
 struct RootView: View {
     @AppStorage("serverURL") private var serverURL: String = ""
     @State private var draft = "https://"
@@ -41,7 +49,7 @@ struct RootView: View {
         if let url = URL(string: serverURL), !serverURL.isEmpty {
             WebView(url: url, onChangeServer: { serverURL = ""; WidgetShared.forget() })
                 .ignoresSafeArea(.container, edges: .bottom)
-                .background(Color(red: 0.043, green: 0.063, blue: 0.125))
+                .background(Color.roseBackground)
         } else {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Command Center").font(.largeTitle.bold())
@@ -81,7 +89,7 @@ struct WebView: UIViewRepresentable {
         web.uiDelegate = context.coordinator
         web.allowsBackForwardNavigationGestures = true
         web.isOpaque = false
-        web.backgroundColor = UIColor(red: 0.043, green: 0.063, blue: 0.125, alpha: 1)
+        web.backgroundColor = UIColor(red: 0.953, green: 0.886, blue: 0.898, alpha: 1)   // rose, so there is no dark flash while a page loads
         web.scrollView.backgroundColor = web.backgroundColor
         let refresh = UIRefreshControl()
         refresh.addTarget(context.coordinator, action: #selector(Coordinator.reload(_:)), for: .valueChanged)
@@ -184,8 +192,9 @@ struct WebView: UIViewRepresentable {
             if (error as NSError).code == NSURLErrorCancelled { return }
             let html = """
             <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-            <style>body{background:#0b1020;color:#e8ecff;font:17px -apple-system;padding:32px 24px}button{font:600 16px -apple-system;padding:12px 18px;border-radius:12px;border:0;margin:8px 8px 0 0}
-            .a{background:#d6f36a;color:#0b1020}.b{background:#26305f;color:#e8ecff}p{color:#9aa3c7}</style></head><body>
+            <style>body{background:linear-gradient(160deg,#f7e9e5,#f0d8de 55%,#e9d5e1);min-height:100vh;margin:0;box-sizing:border-box;color:#2a151c;font:17px -apple-system;padding:32px 24px}
+            button{font:600 16px -apple-system;padding:12px 20px;border-radius:999px;border:0;margin:8px 8px 0 0}
+            .a{background:#3b1522;color:#fff}.b{background:rgba(255,255,255,.7);color:#2a151c;border:1px solid rgba(122,52,74,.14)}p{color:#8a6871}</style></head><body>
             <h2>Can't reach your server</h2><p>Check that Tailscale is on, then try again.</p><p style="font-size:13px">\(error.localizedDescription)</p>
             <button class="a" onclick="location.href='\(parent.url.absoluteString)'">Try again</button>
             <button class="b" onclick="webkit.messageHandlers.app.postMessage('change-server')">Change server</button></body></html>
